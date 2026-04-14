@@ -23,6 +23,20 @@
   - OpenAI 兼容 Responses API
   - Anthropic 兼容 Messages API
 
+## 使用截图
+
+CLI 帮助信息：
+
+![Nova help](assets/screenshots/nova-help.png)
+
+启动界面：
+
+![Nova start](assets/screenshots/nova-start.png)
+
+REPL 内置命令与会话路径：
+
+![Nova repl](assets/screenshots/nova-repl.png)
+
 ## 安装
 
 需要 Python 3.10+。
@@ -119,12 +133,10 @@ uv run nova --provider anthropic
 
 这些内容默认只保存在本地，不需要跟仓库一起提交。
 
-## 来源说明
+## 发布说明
 
-`Nova` 基于原项目 `pico` 改造，当前维护名称为 `Nova`。
-原始仓库地址：`https://gitee.com/htxoffical/pico`
-
-当前仓库默认按私有/内部使用处理。在原项目授权与许可证信息明确之前，不建议公开分发。
+当前仓库默认按私有/内部使用处理。
+在授权与许可证信息明确之前，不建议公开分发。
 
 ## 开发
 

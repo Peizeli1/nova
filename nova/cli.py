@@ -36,16 +36,24 @@ SECRET_ENV_CONFIG_NAMES = (
 )
 
 WELCOME_ART = (
-    "      /\\\\                                    .-\"\"\"-.",
-    "~~~__/==\\\\____                           .'  MARS '.",
-    "|___      ___\\\\====>                    /  .-==-.  \\\\",
-    "    \\\\______/                           |  |    |  |",
-    "     /_  _\\\\                            \\\\  '-..-'  /",
-    "    /_/\\\\/\\\\_\\\\                            '-.____.-'",
+    "      .-\"\"\"-.                               .-\"\"\"\"-.",
+    "    .' EARTH '.                           .'  MARS  '.",
+    "   /  .-\"\"-.  \\\\                         /  .-\"\"\"-.  \\\\",
+    "  |  |      | |           /\\\\           |  |      | |",
+    "   \\\\  '-..-'  /          /  \\\\           \\\\  '-..-'  /",
+    "    '-.____.-'          / /\\\\ \\\\           '-.____.-'",
+    "                       / /  \\\\ \\\\",
+    "                      | |NOVA| |",
+    "                      | |____| |",
+    "                      |/| || |\\\\|",
+    "                     /_|_||||_|_\\\\",
+    "                        /_.._\\\\",
+    "                      ~~ /||\\\\ ~~",
+    "                     ~~~/||||\\\\~~~",
 )
 WELCOME_NAME = "Nova"
 WELCOME_SUBTITLE = "local coding agent"
-WELCOME_STATUS = "course locked, Mars ahead"
+WELCOME_STATUS = "launch committed, Mars ahead"
 HELP_DETAILS = textwrap.dedent(
     """\
     Commands:
@@ -176,6 +184,15 @@ def build_welcome(agent, model, host):
         body = middle(text, inner)
         return f"| {body.center(inner)} |"
 
+    def center_art_block(lines):
+        block_width = min(inner, max(len(line) for line in lines))
+        left_pad = max(0, (inner - block_width) // 2)
+        rows = []
+        for line in lines:
+            body = " " * left_pad + middle(line, block_width).ljust(block_width)
+            rows.append(f"| {body.ljust(inner)} |")
+        return rows
+
     def cell(label, value, size):
         body = middle(f"{label:<9} {value}", size)
         return body.ljust(size)
@@ -186,7 +203,7 @@ def build_welcome(agent, model, host):
         return f"| {left}{' ' * gap}{right} |"
 
     line = divider("=")
-    rows = [center(text) for text in WELCOME_ART]
+    rows = center_art_block(WELCOME_ART)
     rows.extend(
         [
             center(WELCOME_NAME),
